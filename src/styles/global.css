@@ -223,7 +223,10 @@ html[lang="zh-Hans"] .eyebrow {
   font-size: 1rem;
   letter-spacing: -0.02em;
 }
-.brand img { width: 26px; height: 26px; border-radius: 6px; }
+/* 96px of source for a 26px box, so every display density is downscaling. The
+   artwork carries its own squircle in its alpha -- a CSS radius on top of it
+   only clips the corners it already has. */
+.brand img { width: 26px; height: 26px; }
 
 .nav-links {
   margin-left: auto;

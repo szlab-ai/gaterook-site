@@ -32,7 +32,7 @@ const required = [
   'en/support/index.html', 'zh/support/index.html',
   'en/guide/index.html', 'zh/guide/index.html',
   'sitemap-index.xml', 'robots.txt',
-  'brand/gaterook.png', 'brand/favicon.ico', 'brand/icon-32.png', 'brand/apple-touch-icon.png',
+  'brand/gaterook.png', 'brand/favicon.ico', 'brand/icon-32.png', 'brand/icon-96.png', 'brand/apple-touch-icon.png',
   'fonts/instrument-sans-400-700.woff2',
   'fonts/ibm-plex-mono-400.woff2',
   'fonts/ibm-plex-mono-500.woff2',
