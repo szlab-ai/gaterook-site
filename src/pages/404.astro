@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getText, localePath } from '../i18n/utils';
+const lang = 'en' as const;
+const t = getText(lang);
+---
+<BaseLayout title={`${t('404.title')} · ${t('site.name')}`} description={t('404.body')} lang={lang} page="404">
+  <section class="wrap notfound">
+    <span class="eyebrow">404</span>
+    <h1>{t('404.title')}</h1>
+    <p>{t('404.body')}</p>
+    <p><a class="button" href={localePath(lang)}>{t('404.cta')}</a></p>
+  </section>
+</BaseLayout>

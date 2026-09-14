@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Landing from '../../components/Landing.astro';
+import { getText } from '../../i18n/utils';
+const lang = 'en' as const;
+const t = getText(lang);
+---
+<BaseLayout title={`${t('site.name')} — ${t('hero.eyebrow')}`} description={t('site.description')} lang={lang} page="home">
+  <Landing lang={lang} />
+</BaseLayout>

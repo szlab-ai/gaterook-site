@@ -1,0 +1,44 @@
+---
+/**
+ * The product's motif, drawn: amber arcs leaving one origin for destinations on
+ * a limb. It is a drawing and says so -- it is not standing in for a screenshot
+ * and does not imitate the application's chrome. No landmasses and no borders
+ * are drawn, here or anywhere else.
+ */
+const arcs = [
+  { d: 'M240 260 Q81.3 159.2 18.4 336.3', x: 18.4, y: 336.3, o: 0.55, r: 3 },
+  { d: 'M240 260 Q154.7 181.3 105.1 286.2', x: 105.1, y: 286.2, o: 0.3, r: 2.5 },
+  { d: 'M240 260 Q208 213.3 183.7 264.4', x: 183.7, y: 264.4, o: 0.85, r: 3.5 },
+  { d: 'M240 260 Q283.6 204.9 314.8 267.9', x: 314.8, y: 267.9, o: 1, r: 4 },
+  { d: 'M240 260 Q352 170.6 409 302.1', x: 409, y: 302.1, o: 0.45, r: 2.5 },
+  { d: 'M240 260 Q408.2 157.9 471.4 344.2', x: 471.4, y: 344.2, o: 0.7, r: 3 },
+];
+---
+<svg viewBox="0 0 480 380" role="img" aria-labelledby="hero-figure-title" preserveAspectRatio="xMidYMid meet">
+  <title id="hero-figure-title">Connection arcs leaving one origin for six destinations on a globe</title>
+  <defs>
+    <radialGradient id="limb" cx="50%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="var(--ink)" stop-opacity="0.02" />
+    </radialGradient>
+    <radialGradient id="origin-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="var(--blue)" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="var(--blue)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <path d="M-30 381.9 A360 360 0 0 1 510 381.9 L510 380 L-30 380 Z" fill="url(#limb)" />
+  <path d="M-30 381.9 A360 360 0 0 1 510 381.9" fill="none" stroke="var(--ink)" stroke-opacity="0.22" stroke-width="1.25" />
+
+  <g fill="none" stroke="var(--amber)" stroke-linecap="round">
+    {arcs.map((a) => <path d={a.d} stroke-width={1 + a.o} stroke-opacity={a.o} />)}
+  </g>
+
+  <g fill="var(--ink)">
+    {arcs.map((a) => <circle cx={a.x} cy={a.y} r={a.r} fill-opacity={0.18 + a.o * 0.22} />)}
+  </g>
+
+  <circle cx="240" cy="260" r="46" fill="url(#origin-glow)" />
+  <circle cx="240" cy="260" r="13" fill="none" stroke="var(--blue)" stroke-opacity="0.35" stroke-width="1" />
+  <circle cx="240" cy="260" r="5.5" fill="var(--blue)" />
+</svg>

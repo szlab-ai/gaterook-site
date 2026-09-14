@@ -1,0 +1,88 @@
+---
+import HeroFigure from './HeroFigure.astro';
+import { getText, localePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = getText(lang);
+
+const principles = ['1', '2', '3'] as const;
+const capabilities = ['firewall', 'monitor', 'globe', 'history', 'notices', 'native'] as const;
+const shots = ['1', '2', '3'] as const;
+---
+<section class="wrap hero">
+  <div class="hero-copy">
+    <span class="eyebrow">{t('hero.eyebrow')}</span>
+    <h1>{t('hero.title')}</h1>
+    <p class="hero-body">{t('hero.body')}</p>
+    <div class="hero-actions">
+      <a class="button primary" href={localePath(lang, 'guide/')}>{t('hero.cta.guide')}</a>
+      <a class="button" href={localePath(lang, 'privacy/')}>{t('hero.cta.privacy')}</a>
+    </div>
+    <p class="status-line">
+      <span class="pill">{t('hero.badge')}</span>
+      <span>{t('hero.requirement')}</span>
+    </p>
+  </div>
+  <div class="hero-figure"><HeroFigure /></div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{t('principles.title')}</h2>
+    <p>{t('principles.lead')}</p>
+  </div>
+  <ol class="principles">
+    {principles.map((n) => (
+      <li>
+        <span class="rank" aria-hidden="true">{`0${n}`}</span>
+        <h3>{t(`principles.${n}.title` as const)}</h3>
+        <p>{t(`principles.${n}.body` as const)}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{t('capabilities.title')}</h2>
+  </div>
+  <div class="capabilities">
+    {capabilities.map((key) => (
+      <div>
+        <h3>{t(`capabilities.${key}.title` as const)}</h3>
+        <p>{t(`capabilities.${key}.body` as const)}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{t('shots.title')}</h2>
+  </div>
+  <div class="shots">
+    {shots.map((n) => (
+      <div class="shot">
+        <figure>
+          <div class="slot" role="img" aria-label={t('shots.pending')}>{t('shots.pending')}</div>
+          <figcaption>{t(`shots.${n}` as const)}</figcaption>
+        </figure>
+      </div>
+    ))}
+  </div>
+  <p class="shots-note">{t('shots.note')}</p>
+</section>
+
+<section class="wrap section">
+  <div class="privacy-band">
+    <div>
+      <h2>{t('privacy.title')}</h2>
+      <p class="summary">{t('privacy.summary')}</p>
+    </div>
+    <div>
+      <p class="detail">{t('privacy.body')}</p>
+      <a class="more" href={localePath(lang, 'privacy/')}>{t('privacy.cta')}</a>
+    </div>
+  </div>
+</section>

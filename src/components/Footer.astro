@@ -1,0 +1,47 @@
+---
+import LangToggle from './LangToggle.astro';
+import { getText, localePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = getText(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <section>
+        <h2>{t('footer.product')}</h2>
+        <ul>
+          <li><a href={localePath(lang)}>{t('nav.overview')}</a></li>
+          <li><a href={localePath(lang, 'guide/')}>{t('nav.guide')}</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>{t('footer.legal')}</h2>
+        <ul>
+          <li><a href={localePath(lang, 'privacy/')}>{t('nav.privacy')}</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>{t('footer.contact')}</h2>
+        <ul>
+          <li><a href={localePath(lang, 'support/')}>{t('nav.support')}</a></li>
+          <li><a href="mailto:szlab.ai@outlook.com">szlab.ai@outlook.com</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer-credits">
+      <h2 class="eyebrow">{t('footer.credits')}</h2>
+      <p>{t('footer.credits.dbip')}</p>
+      <p>{t('footer.credits.geonames')}</p>
+      <p>{t('footer.credits.nasa')}</p>
+      <p>{t('footer.credits.threejs')} {t('footer.credits.grdb')}</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} SZLab · {t('footer.rights')}</span>
+      <LangToggle lang={lang} />
+    </div>
+  </div>
+</footer>

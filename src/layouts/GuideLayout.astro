@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { getText } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+const { frontmatter } = Astro.props as {
+  frontmatter: { title: string; description: string; lang: Lang; updated: string; page?: string };
+};
+const { title, description, lang, updated, page = 'guide' } = frontmatter;
+const t = getText(lang);
+const updatedLabel = lang === 'zh' ? `最后更新：${updated}` : `Last updated ${updated}`;
+---
+<BaseLayout title={`${title} · ${t('site.name')}`} description={description} lang={lang} page={page}>
+  <article class="prose-wrap">
+    <span class="eyebrow">{t('site.name')}</span>
+    <h1>{title}</h1>
+    <p class="meta">{updatedLabel}</p>
+    <div class="prose"><slot /></div>
+  </article>
+</BaseLayout>
