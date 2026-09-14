@@ -18,7 +18,9 @@ export default defineConfig({
         locales: { en: 'en', zh: 'zh-Hans' },
       },
       filter: (page) =>
-        !/\/gaterook-site\/$/.test(page) && !/\/404\/?$/.test(page),
+        !/\/gaterook-site\/$/.test(page) &&
+        !/\/gaterook-site\/privacy\/$/.test(page) &&
+        !/\/404\/?$/.test(page),
     }),
   ],
   vite: {

@@ -28,6 +28,7 @@ for (const match of globalCss.matchAll(/url\("([^"]+\.woff2)"\)/g)) {
 const required = [
   'index.html', '404.html',
   'en/index.html', 'zh/index.html',
+  'privacy/index.html',
   'en/privacy/index.html', 'zh/privacy/index.html',
   'en/support/index.html', 'zh/support/index.html',
   'en/guide/index.html', 'zh/guide/index.html',
