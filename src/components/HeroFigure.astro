@@ -1,44 +1,56 @@
 ---
 /**
- * The product's motif, drawn: amber arcs leaving one origin for destinations on
- * a limb. It is a drawing and says so -- it is not standing in for a screenshot
- * and does not imitate the application's chrome. No landmasses and no borders
- * are drawn, here or anywhere else.
+ * The hero's ground, not an illustration parked beside it: amber arcs leaving
+ * one origin for destinations on a limb that crosses the whole viewport. It is
+ * a drawing and says so -- it does not imitate the application's chrome and is
+ * not standing in for the screenshots that are still missing.
+ *
+ * The limb is a 3500-unit circle seen edge-on, so it rises 93 units over 1600
+ * of width. Flat enough to reach both edges, curved enough to read as a sphere.
+ *
+ * No landmasses and no borders are drawn, here or anywhere else in GateRook.
  */
 const arcs = [
-  { d: 'M240 260 Q81.3 159.2 18.4 336.3', x: 18.4, y: 336.3, o: 0.55, r: 3 },
-  { d: 'M240 260 Q154.7 181.3 105.1 286.2', x: 105.1, y: 286.2, o: 0.3, r: 2.5 },
-  { d: 'M240 260 Q208 213.3 183.7 264.4', x: 183.7, y: 264.4, o: 0.85, r: 3.5 },
-  { d: 'M240 260 Q283.6 204.9 314.8 267.9', x: 314.8, y: 267.9, o: 1, r: 4 },
-  { d: 'M240 260 Q352 170.6 409 302.1', x: 409, y: 302.1, o: 0.45, r: 2.5 },
-  { d: 'M240 260 Q408.2 157.9 471.4 344.2', x: 471.4, y: 344.2, o: 0.7, r: 3 },
+  { d: 'M800 500 Q365 184 13 590', x: 13, y: 590, o: 0.5, r: 4.2 },
+  { d: 'M800 500 Q489 251 222 548', x: 222, y: 548, o: 0.85, r: 5.5 },
+  { d: 'M800 500 Q607 326 434 519', x: 434, y: 519, o: 0.3, r: 3.5 },
+  { d: 'M800 500 Q706 395 617 505', x: 617, y: 505, o: 1, r: 6 },
+  { d: 'M800 500 Q878 408 953 503', x: 953, y: 503, o: 0.45, r: 4.1 },
+  { d: 'M800 500 Q976 337 1135 516', x: 1135, y: 516, o: 0.7, r: 4.9 },
+  { d: 'M800 500 Q1094 262 1348 543', x: 1348, y: 543, o: 0.35, r: 3.7 },
+  { d: 'M800 500 Q1217 193 1558 583', x: 1558, y: 583, o: 0.6, r: 4.6 },
 ];
 ---
-<svg viewBox="0 0 480 380" role="img" aria-labelledby="hero-figure-title" preserveAspectRatio="xMidYMid meet">
-  <title id="hero-figure-title">Connection arcs leaving one origin for six destinations on a globe</title>
+<svg
+  viewBox="0 0 1600 600"
+  preserveAspectRatio="xMidYMax meet"
+  role="img"
+  aria-labelledby="hero-figure-title"
+>
+  <title id="hero-figure-title">Connection arcs leaving one origin for eight destinations on a globe</title>
   <defs>
-    <radialGradient id="limb" cx="50%" cy="0%" r="90%">
-      <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="var(--ink)" stop-opacity="0.02" />
-    </radialGradient>
+    <linearGradient id="limb-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="var(--ink)" stop-opacity="0.015" />
+    </linearGradient>
     <radialGradient id="origin-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="var(--blue)" stop-opacity="0.35" />
+      <stop offset="0%" stop-color="var(--blue)" stop-opacity="0.32" />
       <stop offset="100%" stop-color="var(--blue)" stop-opacity="0" />
     </radialGradient>
   </defs>
 
-  <path d="M-30 381.9 A360 360 0 0 1 510 381.9 L510 380 L-30 380 Z" fill="url(#limb)" />
-  <path d="M-30 381.9 A360 360 0 0 1 510 381.9" fill="none" stroke="var(--ink)" stroke-opacity="0.22" stroke-width="1.25" />
+  <path d="M0 592.7 A3500 3500 0 0 1 1600 592.7 L1600 600 L0 600 Z" fill="url(#limb-body)" />
+  <path d="M0 592.7 A3500 3500 0 0 1 1600 592.7" fill="none" stroke="var(--ink)" stroke-opacity="0.2" stroke-width="1.5" />
 
   <g fill="none" stroke="var(--amber)" stroke-linecap="round">
-    {arcs.map((a) => <path d={a.d} stroke-width={1 + a.o} stroke-opacity={a.o} />)}
+    {arcs.map((a) => <path d={a.d} stroke-width={1 + a.o * 1.3} stroke-opacity={a.o * 0.85} />)}
   </g>
 
   <g fill="var(--ink)">
-    {arcs.map((a) => <circle cx={a.x} cy={a.y} r={a.r} fill-opacity={0.18 + a.o * 0.22} />)}
+    {arcs.map((a) => <circle cx={a.x} cy={a.y} r={a.r} fill-opacity={0.16 + a.o * 0.2} />)}
   </g>
 
-  <circle cx="240" cy="260" r="46" fill="url(#origin-glow)" />
-  <circle cx="240" cy="260" r="13" fill="none" stroke="var(--blue)" stroke-opacity="0.35" stroke-width="1" />
-  <circle cx="240" cy="260" r="5.5" fill="var(--blue)" />
+  <circle cx="800" cy="500" r="90" fill="url(#origin-glow)" />
+  <circle cx="800" cy="500" r="22" fill="none" stroke="var(--blue)" stroke-opacity="0.3" stroke-width="1.5" />
+  <circle cx="800" cy="500" r="8" fill="var(--blue)" />
 </svg>

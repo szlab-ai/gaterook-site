@@ -249,12 +249,38 @@ html[lang="zh-Hans"] .eyebrow {
 
 /* --------------------------------------------------------------------- hero */
 
+/* The drawing is the band's ground, not a picture parked in the next column:
+   it spans the full viewport and the copy sits on it. A scrim clears the side
+   the text is on -- honest dimming, rather than moving the art out of the way. */
+.hero-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-art {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1600 / 600;
+  z-index: -1;
+}
+.hero-art svg { width: 100%; height: 100%; display: block; }
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--ground) 0%, var(--ground) 40%, transparent 74%);
+}
+/* In light mode the arcs are a dark amber and read almost as strongly as text,
+   so they are pulled back a step where the two share space. */
+:root:not([data-theme="dark"]) .hero-art svg {
+  opacity: 0.9;
+}
+
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  gap: clamp(40px, 6vw, 80px);
-  align-items: center;
-  padding-block: clamp(56px, 9vw, 104px);
+  padding-block: clamp(48px, 7vw, 88px) clamp(190px, 31vw, 450px);
 }
 
 .hero-copy { max-width: 34rem; }
@@ -328,21 +354,24 @@ html[lang="zh-Hans"] .eyebrow {
   background: currentColor;
 }
 
-/* The hero figure is the product's own motif -- connection arcs leaving one
-   origin over a horizon -- not a stand-in for a screenshot. It claims to be
-   nothing but a drawing. */
-.hero-figure {
-  position: relative;
-  aspect-ratio: 480 / 380;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background:
-    radial-gradient(120% 90% at 50% 122%, var(--amber-soft), transparent 62%),
-    var(--raised);
-  box-shadow: var(--shadow);
-  overflow: hidden;
+/* One more way out, at the point where someone has finished reading. */
+.closer {
+  padding-block: clamp(56px, 8vw, 96px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  justify-items: start;
+  gap: 4px;
 }
-.hero-figure svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.closer-line {
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.closer-note { margin-top: 18px; color: var(--ink-3); font-size: 0.84rem; }
 
 /* ------------------------------------------------------------------ section */
 
@@ -378,24 +407,53 @@ html[lang="zh-Hans"] .eyebrow {
 .principles h3 { font-size: 1.18rem; }
 .principles p { color: var(--ink-2); }
 
+/* Hairlines between the columns rather than a box around each: six items that
+   read as one object, which a row of cards never does. */
 .capabilities {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: 0 clamp(24px, 4vw, 56px);
+  grid-template-columns: 1fr;
+  gap: 0;
 }
-.capabilities > div {
-  padding-block: 26px;
-  border-top: 1px solid var(--line);
+.capabilities > div { padding-block: 24px; border-top: 1px solid var(--line); }
+.capabilities > div:last-child { border-bottom: 1px solid var(--line); }
+.capabilities h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
 }
-.capabilities h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.capabilities h3 .icon { flex: none; color: var(--amber); }
 .capabilities p { color: var(--ink-2); font-size: 0.96rem; }
+
+@media (min-width: 640px) {
+  .capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capabilities > div {
+    padding-inline: clamp(20px, 3vw, 34px);
+    border-left: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  .capabilities > div:nth-child(2n + 1) { border-left: 0; padding-left: 0; }
+  .capabilities > div:nth-child(-n + 2) { border-top: 0; }
+}
+
+@media (min-width: 1000px) {
+  .capabilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .capabilities > div:nth-child(2n + 1) { border-left: 1px solid var(--line); padding-left: clamp(20px, 3vw, 34px); }
+  .capabilities > div:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+  .capabilities > div:nth-child(-n + 3) { border-top: 0; }
+  .capabilities > div:nth-child(n + 4) { border-top: 1px solid var(--line); }
+}
 
 /* ------------------------------------------------------- screenshot reserves */
 
 .shots {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
+}
+@media (min-width: 760px) {
+  .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .shot figure { margin: 0; }
 .shot .slot {
@@ -560,17 +618,20 @@ html[lang="zh-Hans"] .eyebrow {
 /* -------------------------------------------------------------- responsive */
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-figure { order: -1; }
   .principles li { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .principles .rank { grid-row: span 2; }
   .privacy-band { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 620px) {
+  /* Read at arm's length on a phone: body copy a step up, not a step down. */
+  body { font-size: 17px; }
+  .hero-body { font-size: 1.05rem; }
+  .capabilities p, .section-head p { font-size: 1rem; }
   .nav-links { gap: 14px; font-size: 0.84rem; }
   .nav-links .nav-secondary { display: none; }
   .hero-actions .button { flex: 1 1 auto; justify-content: center; }
+  .hero { padding-bottom: clamp(170px, 46vw, 260px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

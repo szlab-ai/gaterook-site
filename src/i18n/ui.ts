@@ -98,6 +98,8 @@ export const ui = {
     'support.page.title': 'Support',
     'guide.page.title': 'User Guide',
 
+    'closer.line': 'Your Mac is talking to the Internet right now. GateRook is how you find out to whom.',
+
     '404.title': 'Page not found',
     '404.body': 'There is no page here. Try the overview.',
     '404.cta': 'Go to the overview',
@@ -184,6 +186,8 @@ export const ui = {
     'privacy.page.title': '隐私政策',
     'support.page.title': '支持',
     'guide.page.title': '使用指南',
+
+    'closer.line': '这会儿你的 Mac 正在跟外面说话。GateRook 让你知道对面是谁。',
 
     '404.title': '页面不存在',
     '404.body': '这里没有页面。回概览看看。',

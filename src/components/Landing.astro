@@ -1,5 +1,6 @@
 ---
 import HeroFigure from './HeroFigure.astro';
+import Icon from './Icon.astro';
 import { getText, localePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -10,21 +11,23 @@ const principles = ['1', '2', '3'] as const;
 const capabilities = ['firewall', 'monitor', 'globe', 'history', 'notices', 'native'] as const;
 const shots = ['1', '2', '3'] as const;
 ---
-<section class="wrap hero">
-  <div class="hero-copy">
-    <span class="eyebrow">{t('hero.eyebrow')}</span>
-    <h1>{t('hero.title')}</h1>
-    <p class="hero-body">{t('hero.body')}</p>
-    <div class="hero-actions">
-      <a class="button primary" href={localePath(lang, 'guide/')}>{t('hero.cta.guide')}</a>
-      <a class="button" href={localePath(lang, 'privacy/')}>{t('hero.cta.privacy')}</a>
+<section class="hero-band">
+  <div class="hero-art"><HeroFigure /></div>
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <span class="eyebrow">{t('hero.eyebrow')}</span>
+      <h1>{t('hero.title')}</h1>
+      <p class="hero-body">{t('hero.body')}</p>
+      <div class="hero-actions">
+        <a class="button primary" href={localePath(lang, 'guide/')}>{t('hero.cta.guide')}</a>
+        <a class="button" href={localePath(lang, 'privacy/')}>{t('hero.cta.privacy')}</a>
+      </div>
+      <p class="status-line">
+        <span class="pill">{t('hero.badge')}</span>
+        <span>{t('hero.requirement')}</span>
+      </p>
     </div>
-    <p class="status-line">
-      <span class="pill">{t('hero.badge')}</span>
-      <span>{t('hero.requirement')}</span>
-    </p>
   </div>
-  <div class="hero-figure"><HeroFigure /></div>
 </section>
 
 <section class="wrap section">
@@ -50,7 +53,7 @@ const shots = ['1', '2', '3'] as const;
   <div class="capabilities">
     {capabilities.map((key) => (
       <div>
-        <h3>{t(`capabilities.${key}.title` as const)}</h3>
+        <h3><Icon name={key} />{t(`capabilities.${key}.title` as const)}</h3>
         <p>{t(`capabilities.${key}.body` as const)}</p>
       </div>
     ))}
@@ -85,4 +88,13 @@ const shots = ['1', '2', '3'] as const;
       <a class="more" href={localePath(lang, 'privacy/')}>{t('privacy.cta')}</a>
     </div>
   </div>
+</section>
+
+<section class="wrap closer">
+  <p class="closer-line">{t('closer.line')}</p>
+  <div class="hero-actions">
+    <a class="button primary" href={localePath(lang, 'guide/')}>{t('hero.cta.guide')}</a>
+    <a class="button" href={localePath(lang, 'support/')}>{t('nav.support')}</a>
+  </div>
+  <p class="closer-note">{t('hero.requirement')}</p>
 </section>
