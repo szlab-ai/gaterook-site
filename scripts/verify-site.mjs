@@ -11,6 +11,10 @@ const dist = join(root, 'dist');
 const BASE = '/gaterook-site/';
 
 const errors = [];
+const { publicLink } = JSON.parse(readFileSync(join(root, 'src/testflight.json'), 'utf8'));
+if (typeof publicLink !== 'string' || (publicLink && !/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]{8}$/.test(publicLink))) {
+  throw new Error('Only a public Apple TestFlight invitation URL or an empty string is allowed.');
+}
 
 // The base path is repeated in three places that cannot import each other:
 // astro.config.mjs, the @font-face url()s in global.css, and this file. Pin them.
@@ -74,8 +78,12 @@ for (const file of [...htmlFiles, ...cssFiles]) {
     errors.push(`${name} loads an external script`);
   }
 
-  // Only allow the user-initiated support group link, never a Telegram embed.
-  const checked = withoutComments(source, extname(file))
+  // Allow the two user-initiated outbound links, never embeds or arbitrary invites.
+  const home = ['en/index.html', 'zh/index.html'].includes(name);
+  const invite = publicLink && home ? '<a href="' + publicLink + '" class="button">' : '';
+  if (invite && source.split(invite).length !== 2) errors.push(name + ' needs exactly one TestFlight button');
+  const markup = invite ? source.replace(invite, '<a>') : source;
+  const checked = withoutComments(markup, extname(file))
     .replaceAll('<a href="https://t.me/sz_lab">', '<a>');
   for (const match of checked.matchAll(/https?:\/\/([A-Za-z0-9.-]+)/g)) {
     if (!allowedHosts.has(match[1])) errors.push(`${name} references third-party host ${match[1]}`);

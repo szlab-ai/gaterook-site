@@ -1,4 +1,5 @@
 ---
+import { publicLink } from '../testflight.json';
 import Plans from './Plans.astro';
 import Workspace from './Workspace.astro';
 import HeroFigure from './HeroFigure.astro';
@@ -20,10 +21,10 @@ const apps = [
       <h1>{t('hero.title')}<br /><span>{t('hero.accent')}</span></h1>
       <p class="lead">{t('hero.body')}</p>
       <div class="actions">
-        <a href={localePath(lang, 'guide/')} class="button">{t('hero.primary')}<Icon name="arrow"/></a>
+        <a href={publicLink || localePath(lang, 'guide/')} class="button">{publicLink ? t('hero.join') : t('hero.primary')}<Icon name="arrow"/></a>
         <a href="#demo" class="button secondary"><Icon name="play"/>{t('hero.secondary')}</a>
       </div>
-      <p class="compat"><Icon name="mac"/>{t('hero.requirements')}<span>·</span>{t('hero.status')}</p>
+      <p class="compat"><Icon name="mac"/>{t('hero.requirements')}<span>·</span>{publicLink ? t('hero.public') : t('hero.status')}</p>
     </div>
     <HeroFigure lang={lang} />
   </div>
