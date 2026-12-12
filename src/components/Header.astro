@@ -9,15 +9,17 @@ const base = import.meta.env.BASE_URL;
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href={localePath(lang)}>
-      <img src={`${base}brand/icon-96.png`} width="26" height="26" alt="" />
+      <img src={`${base}brand/icon-96.png`} width="34" height="34" alt="" />
       <span>{t('site.name')}</span>
     </a>
     <nav class="nav-links" aria-label={t('nav.overview')}>
       <a href={localePath(lang)} aria-current={page === 'home' ? 'page' : undefined}>{t('nav.overview')}</a>
+      <a href={localePath(lang) + '#workspace'}>{t('nav.product')}</a>
+      <a href={localePath(lang) + '#pro'}>Pro</a>
       <a href={localePath(lang, 'guide/')} aria-current={page === 'guide' ? 'page' : undefined}>{t('nav.guide')}</a>
       <a class="nav-secondary" href={localePath(lang, 'privacy/')} aria-current={page === 'privacy' ? 'page' : undefined}>{t('nav.privacy')}</a>
       <a class="nav-secondary" href={localePath(lang, 'support/')} aria-current={page === 'support' ? 'page' : undefined}>{t('nav.support')}</a>
-      <LangToggle lang={lang} />
     </nav>
+    <LangToggle lang={lang} />
   </div>
 </header>

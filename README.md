@@ -1,15 +1,16 @@
 # GateRook
 
 Official bilingual product site for **GateRook**, an application firewall and
-connection monitor for macOS 13 and later.
+connection monitor for macOS 26 and later.
 
 - [English](https://szlab-ai.github.io/gaterook-site/en/)
 - [简体中文](https://szlab-ai.github.io/gaterook-site/zh/)
 - [Privacy Policy](https://szlab-ai.github.io/gaterook-site/en/privacy/)
 - [Support](https://szlab-ai.github.io/gaterook-site/en/support/)
 
-The privacy policy URL is the one App Store Connect asks for separately, and it
-is also the one `GRAboutPresentation.privacyPolicy` in the application points at.
+The language-neutral `/privacy/` route is used by the Mac app. It sends visitors
+to the English or Simplified Chinese policy. Store localizations can link directly
+to the corresponding policy and support pages.
 
 ## Development
 
@@ -25,33 +26,53 @@ Astro builds to `dist/` against the `/gaterook-site/` GitHub Pages base path.
 English and Simplified Chinese are generated under `/en/` and `/zh/`; the root
 route picks Chinese for a Chinese browser locale and English otherwise.
 
-`npm run verify` builds and then gates the output: every required route exists,
-every local link resolves, no page loads an external script, and no HTML or CSS
-outside a comment references a host other than this site. That last check is the
-one that matters — see below.
+The build gate verifies local links, section anchors, language switches, fonts,
+contact details, sample routes and macOS compatibility copy. It rejects remote
+scripts and unknown hosts. Links to Apple privacy and the support group require
+a deliberate click. No visitor connection data, analytics, cookies, third-party
+runtime scripts or external fonts are used by the demo. Hosting still entails
+ordinary HTTP requests to GitHub Pages.
 
-## No third parties
+## Refresh the workspace screenshots
 
-The product's claim is that nothing leaves your Mac. A site making that claim
-should not hand its readers' IP addresses to a font CDN or an analytics vendor to
-say so. There are none here: no analytics, no cookies, no advertising, no
-third-party runtime scripts, and the two typefaces are served from this site.
+Import both native captures after exporting the Mac screenshots in the app
+repository. The site stores full-resolution WebP copies. The captions identify
+sample data and paid features. Keep amounts off the public site. The app shows
+current storefront prices through StoreKit.
 
-Both faces are under the SIL Open Font License 1.1 — Instrument Sans and IBM Plex
-Mono, Latin subsets only, about 50 KB together. CJK falls through to PingFang SC,
-which every Mac already has.
+```sh
+node scripts/import-workspace.mjs ../GateRook/proj/Artwork/AppStore/macOS
+npm run verify
+```
 
-## Design
+## Artwork and dependencies
 
-Colours are the application's own palette, lifted from
-`App/DesignSystem/Foundation/GRThemePalette{+Light,+Dark}.swift` in the GateRook
-repository, so the site and the product are the same object in two media. Amber
-means "a connection" and is the only saturated colour on the page.
+The landing page uses original inline SVGs, the existing product icon, and a
+locally rendered, orthographic globe. All cities, traffic, app names and
+decisions are examples. Row switches and city switches share in-memory state.
+The visual uses texture and motion only as enhancements. Labels and dashed
+lines distinguish blocked routes, including with reduced motion.
 
-The hero drawing is a drawing, not a stand-in for a screenshot: arcs leaving one
-origin for destinations on a limb. Product screenshots are left as reserved slots
-until they are captured from a signed build. As everywhere in GateRook, no
-national borders or other political geography are drawn.
+- Existing local Latin subsets of Instrument Sans and IBM Plex Mono use
+  SIL OFL 1.1. CJK uses the system font.
+- Geographic input is the previously reviewed Blue Marble land mask from
+  GateRook's `Tools/GlobeSpike/THIRD_PARTY_ASSETS.md`. [NASA’s Scientific
+  Visualization Studio, visualization 4439](https://svs.gsfc.nasa.gov/4439/)
+  provides `flat_bluemarble_8192x4096.tif` (SHA-256
+  `87053cd6e5c3408c3a4c8fcd302538057b98f177e283b66bd0ee8e4bd7a95a51`).
+  The NASA-created geographic data is US government material (public domain
+  in the US, no SPDX software license). Use the land classification only,
+  with source credit in the footer. No NASA trademarks, logos, people, third-party
+  imagery or implied endorsement. See [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/).
+  The website adds no data service or runtime dependency. No changes to Mac
+  app redistribution or its license inventory.
+- The offline renderer verifies the pinned mask digest before reading it.
+  It runs with sharp 0.35.4 already in the site's lockfile. No change to
+  dependencies is needed. The checked-in WebP is the only shipped result.
+  Regenerate from an adjacent GateRook checkout with
+  `node scripts/render-earth.mjs ../GateRook/proj/Tools/GlobeSpike/build-assets/earth-land-mask-4k.jpg`.
+  SHA-256 of the initial generated file is
+  `2101d48c4a49c54c044358a34e7dc45abee8c8cf68790998550a50f164fae2c5`.
 
 ## Deployment
 

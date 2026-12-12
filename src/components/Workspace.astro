@@ -1,0 +1,37 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getText } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = getText(lang);
+const screenshot = import.meta.env.BASE_URL + 'screens/gaterook-' + lang + '.webp';
+---
+<section class="workspace" aria-labelledby="app-title" id="workspace">
+  <div class="wrap">
+    <div class="shot-heading">
+      <h2 id="app-title">{t('shot.title')}</h2>
+      <a href={screenshot} target="_blank" rel="noopener">{t('shot.full')} <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <a href={screenshot} target="_blank" rel="noopener">
+        <img src={screenshot} width="2560" height="1600" alt={t('shot.alt')} loading="lazy" decoding="async"/>
+      </a>
+      <figcaption>{t('shot.caption')}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .workspace { padding:clamp(40px,5vw,76px) 0; background:radial-gradient(ellipse at 50% 32%, #16447366, transparent 73%), #08111f; border-top:1px solid var(--line) }
+  .shot-heading { display:flex; gap:10px; justify-content:space-between; align-items:baseline; margin-bottom:26px }
+  h2 { font-size:clamp(24px,3vw,42px); font-weight:650; line-height:1.2; letter-spacing:-.04em; text-wrap:balance }
+  a { color:var(--aqua); font-size:15px; white-space:nowrap }
+  .shot-heading a:hover { text-decoration:underline; text-underline-offset:5px }
+  figure a { display:block; cursor:zoom-in; border-radius:2% / 3.2%; box-shadow:0 24px 55px #0005,0 0 0 1px #d2e7ff25 }
+  img { width:100%; height:auto; background:#0d1825; border-radius:inherit }
+  figcaption { margin-top:22px; font-size:14px; color:var(--text); text-align:center; text-wrap:balance; line-height:1.65 }
+  @media (max-width:600px) {
+    .shot-heading { margin-bottom:18px }
+    a, figcaption { font-size:13px }
+    figcaption { margin-top:15px }
+  }
+</style>

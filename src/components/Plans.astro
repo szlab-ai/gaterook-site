@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/ui';
+import { getText, localePath } from '../i18n/utils';
+const { lang } = Astro.props as { lang: Lang };
+const t = getText(lang);
+---
+<section class="plans" id="pro" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div>
+      <h2 id="plans-title">GateRook <span>Pro</span></h2>
+      <p>{t('pro.info')}</p>
+    </div>
+    <a class="button secondary" href={localePath(lang, 'guide/') + '#pro'}>
+      {t('pro.manage')} <Icon name="arrow" />
+    </a>
+  </div>
+</section>
+<style>
+  .plans { border-top:1px solid var(--line); background:linear-gradient(110deg,#0d1728,#0a1221) }
+  .wrap { display:flex; align-items:center; justify-content:space-between; gap:32px; padding:clamp(40px,5vw,72px) 0 }
+  h2 { font-size:clamp(30px,3.3vw,46px); font-weight:650; letter-spacing:-.04em }
+  h2 span { color:#ffd28f }
+  p { max-width:42em; color:var(--text); margin:12px 0 0; line-height:1.8; text-wrap:pretty }
+  a { flex:none }
+  @media (max-width:760px) {
+    .wrap { flex-direction:column; align-items:start; gap:20px }
+  }
+</style>

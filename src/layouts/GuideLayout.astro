@@ -2,19 +2,25 @@
 import BaseLayout from './BaseLayout.astro';
 import { getText } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-
-const { frontmatter } = Astro.props as {
-  frontmatter: { title: string; description: string; lang: Lang; updated: string; page?: string };
+const { frontmatter, headings } = Astro.props as {
+  frontmatter: { title: string; description: string; lang: Lang; updated: string; page: string };
+  headings: Array<{ depth:number; slug:string; text:string }>;
 };
-const { title, description, lang, updated, page = 'guide' } = frontmatter;
+const { title, description, lang, updated, page } = frontmatter;
 const t = getText(lang);
-const updatedLabel = lang === 'zh' ? `最后更新：${updated}` : `Last updated ${updated}`;
 ---
-<BaseLayout title={`${title} · ${t('site.name')}`} description={description} lang={lang} page={page}>
-  <article class="prose-wrap">
-    <span class="eyebrow">{t('site.name')}</span>
-    <h1>{title}</h1>
-    <p class="meta">{updatedLabel}</p>
-    <div class="prose"><slot /></div>
-  </article>
+<BaseLayout title={title + ' · GateRook'} description={description} lang={lang} page={page}>
+  <div class="wrap docs">
+    <aside>
+      <nav aria-label={t('doc.contents')}>
+        <span>{t('doc.contents')}</span>
+        {headings.filter(h => h.depth === 2).map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+      </nav>
+    </aside>
+    <article>
+      <h1>{title}</h1>
+      <p class="meta">{t('doc.updated')} {updated}</p>
+      <div class="prose"><slot /></div>
+    </article>
+  </div>
 </BaseLayout>

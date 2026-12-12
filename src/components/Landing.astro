@@ -1,100 +1,97 @@
 ---
+import Plans from './Plans.astro';
+import Workspace from './Workspace.astro';
 import HeroFigure from './HeroFigure.astro';
 import Icon from './Icon.astro';
 import { getText, localePath } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
-
 const { lang } = Astro.props as { lang: Lang };
 const t = getText(lang);
-
-const principles = ['1', '2', '3'] as const;
-const capabilities = ['firewall', 'monitor', 'globe', 'history', 'notices', 'native'] as const;
-const shots = ['1', '2', '3'] as const;
+const apps = [
+  ['browser', 'city.tokyo', 'TCP 443'],
+  ['cloud', 'city.singapore', 'TCP 443'],
+  ['music', 'city.frankfurt', 'UDP 443'],
+] as const;
 ---
-<section class="hero-band">
-  <div class="hero-art"><HeroFigure /></div>
-  <div class="wrap hero">
-    <div class="hero-copy">
-      <span class="eyebrow">{t('hero.eyebrow')}</span>
-      <h1>{t('hero.title')}</h1>
-      <p class="hero-body">{t('hero.body')}</p>
-      <div class="hero-actions">
-        <a class="button primary" href={localePath(lang, 'guide/')}>{t('hero.cta.guide')}</a>
-        <a class="button" href={localePath(lang, 'privacy/')}>{t('hero.cta.privacy')}</a>
+<section class="hero">
+  <div class="wrap hero-layout">
+    <div class="intro">
+      <p class="eyebrow"><span class="signal"></span>{t('hero.eyebrow')}</p>
+      <h1>{t('hero.title')}<br /><span>{t('hero.accent')}</span></h1>
+      <p class="lead">{t('hero.body')}</p>
+      <div class="actions">
+        <a href={localePath(lang, 'guide/')} class="button">{t('hero.primary')}<Icon name="arrow"/></a>
+        <a href="#demo" class="button secondary"><Icon name="play"/>{t('hero.secondary')}</a>
       </div>
-      <p class="status-line">
-        <span class="pill">{t('hero.badge')}</span>
-        <span>{t('hero.requirement')}</span>
-      </p>
+      <p class="compat"><Icon name="mac"/>{t('hero.requirements')}<span>·</span>{t('hero.status')}</p>
     </div>
+    <HeroFigure lang={lang} />
   </div>
 </section>
-
-<section class="wrap section">
-  <div class="section-head">
-    <h2>{t('principles.title')}</h2>
-    <p>{t('principles.lead')}</p>
-  </div>
-  <ol class="principles">
-    {principles.map((n) => (
-      <li>
-        <span class="rank" aria-hidden="true">{`0${n}`}</span>
-        <h3>{t(`principles.${n}.title` as const)}</h3>
-        <p>{t(`principles.${n}.body` as const)}</p>
-      </li>
-    ))}
-  </ol>
-</section>
-
-<section class="wrap section">
-  <div class="section-head">
-    <h2>{t('capabilities.title')}</h2>
-  </div>
-  <div class="capabilities">
-    {capabilities.map((key) => (
-      <div>
-        <h3><Icon name={key} />{t(`capabilities.${key}.title` as const)}</h3>
-        <p>{t(`capabilities.${key}.body` as const)}</p>
-      </div>
-    ))}
-  </div>
-</section>
-
-<section class="wrap section">
-  <div class="section-head">
-    <h2>{t('shots.title')}</h2>
-  </div>
-  <div class="shots">
-    {shots.map((n) => (
-      <div class="shot">
-        <figure>
-          <div class="slot" role="img" aria-label={t('shots.pending')}>{t('shots.pending')}</div>
-          <figcaption>{t(`shots.${n}` as const)}</figcaption>
-        </figure>
-      </div>
-    ))}
-  </div>
-  <p class="shots-note">{t('shots.note')}</p>
-</section>
-
-<section class="wrap section">
-  <div class="privacy-band">
+<Workspace lang={lang} />
+<section class="demo" id="demo" aria-labelledby="demo-title">
+  <div class="wrap demo-layout">
     <div>
-      <h2>{t('privacy.title')}</h2>
-      <p class="summary">{t('privacy.summary')}</p>
+      <p class="eyebrow">{t('demo.eyebrow')}</p>
+      <h2 id="demo-title">{t('demo.title')}</h2>
+      <p class="lead">{t('demo.body')}</p>
     </div>
+    <div class="window" role="group" aria-label={t('demo.heading')}>
+      <div class="titlebar">
+        <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+        <strong>{t('demo.heading')}</strong>
+        <button type="button" data-reset>{t('demo.reset')}</button>
+      </div>
+      {apps.map(([app,city,port]) => (
+        <label class="app-row" data-route={app} data-blocked={app === 'music' ? 'true' : undefined}>
+          <span class={'app-icon ' + app}><Icon name={app} /></span>
+          <span class="app-label">
+            <strong>{t(`app.${app}` as const)}</strong>
+            <small>{t(city)} · {port}</small>
+          </span>
+          <span class="stream" aria-hidden="true"></span>
+          <span class="status" aria-hidden="true"><span class="if-allowed">{t('demo.yes')}</span><span class="if-blocked">{t('demo.no')}</span></span>
+          <input type="checkbox" role="switch" checked={app !== 'music'} autocomplete="off"
+            aria-label={t(`app.${app}` as const) + ' · ' + t('demo.allow')} />
+        </label>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="wrap features">
+  {(['globe','history','lock'] as const).map(key => (
     <div>
-      <p class="detail">{t('privacy.body')}</p>
-      <a class="more" href={localePath(lang, 'privacy/')}>{t('privacy.cta')}</a>
+      <Icon name={key}/>
+      <h3>{t(`features.${key}` as const)}</h3>
+      <p>{t(`features.${key}.body` as const)}</p>
+      {key === 'lock' && <a href={localePath(lang,'privacy/')}>{t('features.more')} <Icon name="arrow"/></a>}
     </div>
-  </div>
+  ))}
 </section>
-
-<section class="wrap closer">
-  <p class="closer-line">{t('closer.line')}</p>
-  <div class="hero-actions">
-    <a class="button primary" href={localePath(lang, 'guide/')}>{t('hero.cta.guide')}</a>
-    <a class="button" href={localePath(lang, 'support/')}>{t('nav.support')}</a>
-  </div>
-  <p class="closer-note">{t('hero.requirement')}</p>
-</section>
+<Plans lang={lang} />
+<script is:inline>
+  const switches = document.querySelectorAll('.app-row input');
+  function syncDemo(input) {
+    const app = input.closest('[data-route]').dataset.route;
+    for (const element of document.querySelectorAll('[data-route="' + app + '"]')) {
+      element.dataset.blocked = String(!input.checked);
+      if (element.matches('button')) element.setAttribute('aria-checked', String(input.checked));
+    }
+  }
+  for (const input of switches) {
+    const app = input.closest('[data-route]').dataset.route;
+    const marker = document.querySelector('button[data-route="' + app + '"]');
+    marker.addEventListener('click', () => {
+      input.checked = !input.checked;
+      syncDemo(input);
+    });
+    input.addEventListener('change', () => syncDemo(input));
+    syncDemo(input);
+  }
+  document.querySelector('[data-reset]').addEventListener('click', () => {
+    for (const input of switches) {
+      input.checked = input.defaultChecked;
+      syncDemo(input);
+    }
+  });
+</script>
